@@ -6,10 +6,10 @@
 
 <ion-content class="ion-padding">
 
-  <!-- Show a message while the recipe is loading -->
+  <!-- Loading state -->
   <p *ngIf="!recipe">Loading recipe...</p>
 
-  <!-- Only show content once the recipe has loaded -->
+  <!-- Recipe loaded -->
   <div *ngIf="recipe">
 
     <!-- Recipe image -->
@@ -22,57 +22,55 @@
     <!-- Recipe title -->
     <h2>{{ recipe.title }}</h2>
 
-    <!-- INGREDIENTS SECTION -->
+    <!-- INGREDIENTS -->
     <h3>Ingredients</h3>
 
-    <!-- Loop through all ingredients returned by the API -->
     <div *ngFor="let ingredient of recipe.extendedIngredients">
 
-      <!-- Ingredient image -->
       <img
         [src]="'https://spoonacular.com/cdn/ingredients_100x100/' + ingredient.image"
         alt="{{ ingredient.original }}"
         style="width: 80px; display: block; margin-bottom: 0.5em;"
       />
 
-      <!-- Ingredient name -->
       <p>{{ ingredient.original }}</p>
 
-      <!-- Metric measurement (default for now) -->
-      <p>
+      <!-- Metric units -->
+      <p *ngIf="unit === 'metric'">
         {{ ingredient.measures.metric.amount }}
         {{ ingredient.measures.metric.unitLong }}
+      </p>
+
+      <!-- US units -->
+      <p *ngIf="unit === 'us'">
+        {{ ingredient.measures.us.amount }}
+        {{ ingredient.measures.us.unitLong }}
       </p>
 
       <hr />
 
     </div>
 
-    <!-- INSTRUCTIONS SECTION -->
+    <!-- INSTRUCTIONS -->
     <h3>Instructions</h3>
 
-    <!-- Check if instructions exist -->
     <div *ngIf="recipe.analyzedInstructions?.length">
-
-      <!-- Loop through each instruction step -->
       <div *ngFor="let step of recipe.analyzedInstructions[0].steps">
         <p>
           <strong>Step {{ step.number }}:</strong>
           {{ step.step }}
         </p>
       </div>
-
     </div>
 
-    <!-- Fallback if no instructions are available -->
     <p *ngIf="!recipe.analyzedInstructions?.length">
       No instructions available.
     </p>
-<!-- ADD / REMOVE FAVOURITES BUTTON -->
-<ion-button expand="block" (click)="toggleFavourite()">
-  {{ isFavourite ? 'Remove From Favourites' : 'Add to Favourites' }}
-</ion-button>
 
+    <!-- FAVOURITES BUTTON -->
+    <ion-button expand="block" (click)="toggleFavourite()">
+      {{ isFavourite ? 'Remove From Favourites' : 'Add to Favourites' }}
+    </ion-button>
 
   </div>
 

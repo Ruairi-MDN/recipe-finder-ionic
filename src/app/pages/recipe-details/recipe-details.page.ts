@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { FavouritesService } from '../../services/favourites.service';
 
 import {
   IonContent,
@@ -14,6 +13,8 @@ import {
 } from '@ionic/angular/standalone';
 
 import { SpoonacularService } from '../../services/spoonacular.service';
+import { FavouritesService } from '../../services/favourites.service';
+import { SettingsService } from '../../services/settings.service';
 
 @Component({
   selector: 'app-recipe-details',
@@ -31,7 +32,6 @@ import { SpoonacularService } from '../../services/spoonacular.service';
     IonButton
   ]
 })
-
 export class RecipeDetailsPage implements OnInit {
 
   // Holds the recipe ID passed from the home page
@@ -39,48 +39,54 @@ export class RecipeDetailsPage implements OnInit {
 
   // Stores the full recipe details from the API
   recipe: any = null;
+
+  // Favourite state for the button
   isFavourite = false;
 
-  constructor(
-  private route: ActivatedRoute,
-  private spoonacularService: SpoonacularService,
-  private favouritesService: FavouritesService
-) {}
+  // Measurement unit (metric or us)
+  unit: 'metric' | 'us' = 'metric';
 
+  constructor(
+    private route: ActivatedRoute,
+    private spoonacularService: SpoonacularService,
+    private favouritesService: FavouritesService,
+    private settingsService: SettingsService
+  ) {}
 
   ngOnInit() {
     // Read the recipe ID from the URL query parameters
     this.route.queryParams.subscribe(params => {
       this.recipeId = +params['id'] || null;
 
-      // If we have a valid ID, load the recipe details
       if (this.recipeId) {
         this.loadRecipeDetails(this.recipeId);
       }
     });
   }
 
-  // Calls the API service to fetch full recipe information
+  // Fetch full recipe info and apply settings
   async loadRecipeDetails(id: number) {
-  try {
-    this.recipe = await this.spoonacularService.getRecipeDetails(id);
+    try {
+      this.recipe = await this.spoonacularService.getRecipeDetails(id);
 
-    // Check if this recipe is already a favourite
-    this.isFavourite = this.favouritesService.isFavourite(this.recipe.id);
-  } catch (err) {
-    console.error('Failed to load recipe:', err);
-  }
-}
+      // Load saved unit preference (metric / us)
+      this.unit = this.settingsService.getUnit();
 
-toggleFavourite() {
-  if (this.isFavourite) {
-    this.favouritesService.removeFavourite(this.recipe.id);
-  } else {
-    this.favouritesService.addFavourite(this.recipe);
+      // Check if recipe is already a favourite
+      this.isFavourite = this.favouritesService.isFavourite(this.recipe.id);
+    } catch (err) {
+      console.error('Failed to load recipe:', err);
+    }
   }
 
-  // Update button state
-  this.isFavourite = !this.isFavourite;
-}
+  // Add or remove recipe from favourites
+  toggleFavourite() {
+    if (this.isFavourite) {
+      this.favouritesService.removeFavourite(this.recipe.id);
+    } else {
+      this.favouritesService.addFavourite(this.recipe);
+    }
 
+    this.isFavourite = !this.isFavourite;
+  }
 }
