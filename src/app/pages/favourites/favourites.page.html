@@ -1,13 +1,32 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>favourites</ion-title>
+    <ion-title>Favourites</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">favourites</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <p *ngIf="!favourites.length">
+    No favourite recipes yet.
+  </p>
+
+  <div *ngFor="let recipe of favourites">
+
+    <img
+      [src]="recipe.image"
+      alt="{{ recipe.title }}"
+      style="width: 100%; border-radius: 8px; margin-bottom: 0.5em;"
+    />
+
+    <h3>{{ recipe.title }}</h3>
+
+    <ion-button expand="block" (click)="viewDetails(recipe.id)">
+      Details
+    </ion-button>
+
+    <hr />
+
+  </div>
+
 </ion-content>
+

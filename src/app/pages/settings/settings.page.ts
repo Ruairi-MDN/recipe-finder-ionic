@@ -1,20 +1,30 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonicModule } from '@ionic/angular';
+
+import { SettingsService } from '../../services/settings.service';
 
 @Component({
   selector: 'app-settings',
-  templateUrl: './settings.page.html',
-  styleUrls: ['./settings.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  templateUrl: './settings.page.html',
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
 export class SettingsPage implements OnInit {
 
-  constructor() { }
+  unit: 'metric' | 'us' = 'metric';
+
+  constructor(private settingsService: SettingsService) {}
 
   ngOnInit() {
+    this.unit = this.settingsService.getUnit();
   }
 
+  onUnitChange(event: any) {
+    this.unit = event.detail.value;
+    this.settingsService.setUnit(this.unit);
+  }
 }

@@ -1,13 +1,35 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>settings</ion-title>
+    <ion-title>Settings</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">settings</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <h2>Measurement Units</h2>
+
+  <label>
+    <input
+      type="radio"
+      name="unit"
+      value="metric"
+      [checked]="unit === 'metric'"
+      (change)="onUnitChange({ detail: { value: 'metric' } })"
+    />
+    Metric
+  </label>
+
+  <br /><br />
+
+  <label>
+    <input
+      type="radio"
+      name="unit"
+      value="us"
+      [checked]="unit === 'us'"
+      (change)="onUnitChange({ detail: { value: 'us' } })"
+    />
+    US
+  </label>
+
 </ion-content>
