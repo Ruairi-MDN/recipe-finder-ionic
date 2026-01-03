@@ -5,8 +5,20 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Placeholder message while no data is shown -->
-  <p *ngIf="recipeId">Details for recipe ID: {{ recipeId }}</p>
 
-  <p *ngIf="!recipeId">No recipe selected.</p>
+  <!-- If recipe hasn't loaded yet -->
+  <p *ngIf="!recipe">Loading recipe...</p>
+
+  <!-- Once recipe is loaded -->
+  <div *ngIf="recipe">
+    <!-- Recipe image -->
+    <img [src]="recipe.image" alt="{{ recipe.title }}" style="width: 100%; border-radius: 8px; margin-bottom: 1em;" />
+
+    <!-- Recipe title -->
+    <h2>{{ recipe.title }}</h2>
+
+    <!-- Recipe summary (some recipes include HTML tags) -->
+    <div [innerHTML]="recipe.summary"></div>
+  </div>
+
 </ion-content>
