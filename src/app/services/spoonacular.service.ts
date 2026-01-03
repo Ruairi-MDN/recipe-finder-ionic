@@ -1,5 +1,11 @@
+import { Injectable } from '@angular/core';
+
 // Basic Spoonacular API service using fetch
+@Injectable({
+  providedIn: 'root'
+})
 export class SpoonacularService {
+
   private apiKey = '503442fe979a4062b5d89fafa90ea6d7';
   private baseUrl = 'https://api.spoonacular.com/recipes';
 

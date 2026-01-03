@@ -1,7 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton
+} from '@ionic/angular/standalone';
+
 import { SpoonacularService } from '../../services/spoonacular.service';
 
 @Component({
@@ -9,10 +19,24 @@ import { SpoonacularService } from '../../services/spoonacular.service';
   standalone: true,
   templateUrl: './recipe-details.page.html',
   styleUrls: ['./recipe-details.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonButton
+  ]
 })
+
 export class RecipeDetailsPage implements OnInit {
+
+  // Holds the recipe ID passed from the home page
   recipeId: number | null = null;
+
+  // Stores the full recipe details from the API
   recipe: any = null;
 
   constructor(
@@ -21,16 +45,18 @@ export class RecipeDetailsPage implements OnInit {
   ) {}
 
   ngOnInit() {
-    // Grab the recipe ID from the URL
+    // Read the recipe ID from the URL query parameters
     this.route.queryParams.subscribe(params => {
       this.recipeId = +params['id'] || null;
+
+      // If we have a valid ID, load the recipe details
       if (this.recipeId) {
         this.loadRecipeDetails(this.recipeId);
       }
     });
   }
 
-  // Use the service to fetch full recipe info
+  // Calls the API service to fetch full recipe information
   async loadRecipeDetails(id: number) {
     try {
       this.recipe = await this.spoonacularService.getRecipeDetails(id);
