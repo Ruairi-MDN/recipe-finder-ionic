@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Recipe Finder</ion-title>
+
+    <!-- Top-right icons for Favourites and Settings -->
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/favourites']">
+        <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
+      </ion-button>
+      <ion-button [routerLink]="['/settings']">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Student number shown as required -->
+  <h2>Student ID: G00438818</h2>
+
+  <!-- Input box for entering ingredients -->
+  <ion-item>
+    <ion-label position="floating">Enter ingredients (comma separated)</ion-label>
+    <ion-input [(ngModel)]="ingredients"></ion-input>
+  </ion-item>
+
+  <!-- Search button -->
+  <ion-button expand="block" (click)="searchRecipes()">
+    Search
+  </ion-button>
+
+  <!-- Fake recipe cards for now, just to test layout -->
+  <ion-list>
+    <ion-item *ngFor="let recipe of recipes">
+      <ion-thumbnail slot="start">
+        <img [src]="recipe.image" />
+      </ion-thumbnail>
+      <ion-label>
+        <h3>{{ recipe.title }}</h3>
+        <ion-button size="small" (click)="viewDetails(recipe.id)">Details</ion-button>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
