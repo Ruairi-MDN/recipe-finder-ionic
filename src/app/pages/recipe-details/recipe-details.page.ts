@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { FavouritesService } from '../../services/favourites.service';
 
 import {
   IonContent,
@@ -38,11 +39,14 @@ export class RecipeDetailsPage implements OnInit {
 
   // Stores the full recipe details from the API
   recipe: any = null;
+  isFavourite = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private spoonacularService: SpoonacularService
-  ) {}
+  private route: ActivatedRoute,
+  private spoonacularService: SpoonacularService,
+  private favouritesService: FavouritesService
+) {}
+
 
   ngOnInit() {
     // Read the recipe ID from the URL query parameters
@@ -58,10 +62,25 @@ export class RecipeDetailsPage implements OnInit {
 
   // Calls the API service to fetch full recipe information
   async loadRecipeDetails(id: number) {
-    try {
-      this.recipe = await this.spoonacularService.getRecipeDetails(id);
-    } catch (err) {
-      console.error('Failed to load recipe:', err);
-    }
+  try {
+    this.recipe = await this.spoonacularService.getRecipeDetails(id);
+
+    // Check if this recipe is already a favourite
+    this.isFavourite = this.favouritesService.isFavourite(this.recipe.id);
+  } catch (err) {
+    console.error('Failed to load recipe:', err);
   }
+}
+
+toggleFavourite() {
+  if (this.isFavourite) {
+    this.favouritesService.removeFavourite(this.recipe.id);
+  } else {
+    this.favouritesService.addFavourite(this.recipe);
+  }
+
+  // Update button state
+  this.isFavourite = !this.isFavourite;
+}
+
 }

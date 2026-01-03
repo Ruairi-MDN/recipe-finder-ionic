@@ -69,9 +69,10 @@
       No instructions available.
     </p>
 <!-- ADD / REMOVE FAVOURITES BUTTON -->
-<ion-button expand="block">
-  Add to Favourites
+<ion-button expand="block" (click)="toggleFavourite()">
+  {{ isFavourite ? 'Remove From Favourites' : 'Add to Favourites' }}
 </ion-button>
+
 
   </div>
 
