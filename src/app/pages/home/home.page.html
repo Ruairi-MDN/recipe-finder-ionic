@@ -1,44 +1,48 @@
+<!-- Header with app title and navigation buttons -->
 <ion-header>
   <ion-toolbar>
     <ion-title>Recipe Finder</ion-title>
 
-    <!-- Top-right icons for Favourites and Settings -->
     <ion-buttons slot="end">
+      <!-- Button to open favourites page -->
       <ion-button [routerLink]="['/favourites']">
         <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
       </ion-button>
+
+      <!-- Button to open settings page -->
       <ion-button [routerLink]="['/settings']">
         <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
-<!--Main Content Area-->
-<ion-content class="ion-padding">
-  <!-- Student number shown as required -->
-  <h2>Student ID: G00438818</h2>
 
-  <!-- Input box for entering ingredients -->
+<ion-content class="ion-padding">
+  <!-- Input box for user to type ingredients -->
   <ion-item>
-    <ion-label position="floating">Enter ingredients (comma separated)</ion-label>
+    <ion-label position="floating">Enter ingredients (comma-separated)</ion-label>
     <ion-input [(ngModel)]="ingredients"></ion-input>
   </ion-item>
 
-  <!-- Search button -->
-  <ion-button expand="block" (click)="searchRecipes()">
-    Search
-  </ion-button>
+  <!-- Button to trigger the search -->
+  <ion-button expand="block" (click)="searchRecipes()">Search</ion-button>
 
-  <!-- Recipe Results-->
-  <ion-list>
-    <ion-item *ngFor="let recipe of recipes">
+  <!-- List of recipe results (only shown if we have any) -->
+  <ion-list *ngIf="recipes.length > 0">
+    <!-- Loop through each recipe and show basic info -->
+    <ion-item *ngFor="let recipe of recipes" (click)="viewDetails(recipe.id)">
       <ion-thumbnail slot="start">
-        <img [src]="recipe.image" />
+        <img [src]="recipe.image" alt="Recipe image" />
       </ion-thumbnail>
+
       <ion-label>
-        <h3>{{ recipe.title }}</h3>
-        <ion-button size="small" (click)="viewDetails(recipe.id)">Details</ion-button>
+        <h2>{{ recipe.title }}</h2>
       </ion-label>
     </ion-item>
   </ion-list>
+
+  <!-- Message to show if there are no recipes yet -->
+  <div *ngIf="recipes.length === 0" class="ion-text-center" style="margin-top: 2rem;">
+    <p>No recipes to show. Try searching above.</p>
+  </div>
 </ion-content>

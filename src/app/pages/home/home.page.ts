@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { SpoonacularService } from '../../services/spoonacular.service';
 
 // Ionic standalone imports
 import {
@@ -20,20 +21,13 @@ import {
   IonThumbnail
 } from '@ionic/angular/standalone';
 
-import { SpoonacularService } from '../../services/spoonacular.service';
-
-// this is the main home page component for the recipe finder app
 @Component({
   selector: 'app-home',
   standalone: true,
-
-  // add required modules for ionic, ngModel, routing
   imports: [
-    CommonModule,      // *ngFor
-    FormsModule,       // ngModel
-    RouterModule,      // routerLink
-
-    // Ionic UI components used in the HTML
+    CommonModule,
+    FormsModule,
+    RouterModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -47,29 +41,25 @@ import { SpoonacularService } from '../../services/spoonacular.service';
     IonList,
     IonThumbnail
   ],
-
   templateUrl: './home.page.html'
 })
 export class HomePage {
-  // Stores what the user types in the input
   ingredients = '';
-
-  // Stores list of recipes returned from the API
   recipes: any[] = [];
 
-  // Create instance of API service
-  spoonService = new SpoonacularService();
+  constructor(private router: Router, private spoonacularService: SpoonacularService) {}
 
-  constructor(private router: Router) {}
-
-  // Called when Search button is clicked
+  // Runs when the user clicks "Search"
   async searchRecipes() {
     if (!this.ingredients.trim()) return;
-    this.recipes = await this.spoonService.searchRecipes(this.ingredients);
-    console.log('Fetched recipes:', this.recipes);
+
+    console.log('Searching for:', this.ingredients);
+
+    // Call the service and update the list with real results
+    this.recipes = await this.spoonacularService.searchRecipes(this.ingredients);
   }
 
-  // Navigate to recipe details page
+  // Navigate to the details page for the selected recipe
   viewDetails(id: number) {
     this.router.navigate(['/recipe-details'], {
       queryParams: { id }
