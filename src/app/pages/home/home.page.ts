@@ -20,11 +20,14 @@ import {
   IonThumbnail
 } from '@ionic/angular/standalone';
 
+import { SpoonacularService } from '../../services/spoonacular.service';
+
+// this is the main home page component for the recipe finder app
 @Component({
   selector: 'app-home',
   standalone: true,
 
-  // 👇 THIS is what Angular was complaining about
+  // add required modules for ionic, ngModel, routing
   imports: [
     CommonModule,      // *ngFor
     FormsModule,       // ngModel
@@ -51,25 +54,19 @@ export class HomePage {
   // Stores what the user types in the input
   ingredients = '';
 
-  // Temporary placeholder recipes (we will replace these)
-  recipes = [
-    {
-      id: 1,
-      title: 'Sample Recipe 1',
-      image: 'https://via.placeholder.com/100'
-    },
-    {
-      id: 2,
-      title: 'Sample Recipe 2',
-      image: 'https://via.placeholder.com/100'
-    }
-  ];
+  // Stores list of recipes returned from the API
+  recipes: any[] = [];
+
+  // Create instance of API service
+  spoonService = new SpoonacularService();
 
   constructor(private router: Router) {}
 
   // Called when Search button is clicked
-  searchRecipes() {
-    console.log('Search clicked with:', this.ingredients);
+  async searchRecipes() {
+    if (!this.ingredients.trim()) return;
+    this.recipes = await this.spoonService.searchRecipes(this.ingredients);
+    console.log('Fetched recipes:', this.recipes);
   }
 
   // Navigate to recipe details page
